@@ -8,3 +8,4 @@
 5. Jika nama folder bukan `portal-multimedia`, ubah `BASE_URL` di `includes/functions.php`.
 6. Pastikan `uploads/` dapat ditulis. Pastikan `mod_headers`/`AllowOverride All` aktif agar `.htaccess` bekerja.
 7. Buka `http://localhost/portal-multimedia/`.
+# Multimedia-full-tugas

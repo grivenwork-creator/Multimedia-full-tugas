@@ -7,7 +7,16 @@
 
 // ===== KONFIGURASI UMUM =====
 if (!defined('BASE_URL')) {
-    define('BASE_URL', '/portal-multimedia');
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+
+    if (
+        strpos($host, 'railway.app') !== false ||
+        strpos($host, 'up.railway.app') !== false
+    ) {
+        define('BASE_URL', '');
+    } else {
+        define('BASE_URL', '/portal-multimedia');
+    }
 }
 
 if (!defined('ROOT_PATH')) {

@@ -3,10 +3,6 @@
 -- Import lewat phpMyAdmin (tab "Import").
 -- =========================================================
 
-CREATE DATABASE IF NOT EXISTS `portal_multimedia`
-  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `portal_multimedia`;
-
 -- Tabel assets (Tugas 01)
 DROP TABLE IF EXISTS `assets`;
 CREATE TABLE `assets` (

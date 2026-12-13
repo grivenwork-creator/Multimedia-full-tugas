@@ -1,39 +1,23 @@
 <?php
 
-$host = 'localhost';
-$dbname = 'multimedia_2';
-$username = 'multimedia_user';
-$password = 'PasswordBaru123!';
+$host = getenv('MYSQLHOST');
+$port = getenv('MYSQLPORT') ?: '3306';
+$dbname = getenv('MYSQL_DATABASE') ?: 'railway';
+$username = getenv('MYSQLUSER');
+$password = getenv('MYSQLPASSWORD');
 
 try {
-
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
         $username,
-        $password
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]
     );
-
-    $pdo->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
-
-    // Membuat tabel otomatis
-    $pdo->exec("
-        CREATE TABLE IF NOT EXISTS assets (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            title VARCHAR(255) NOT NULL,
-            file_name VARCHAR(255) NOT NULL,
-            file_type VARCHAR(20) NOT NULL,
-            file_size BIGINT NOT NULL,
-            upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    ");
 
 } catch (PDOException $e) {
-
-    die("Koneksi gagal: " . $e->getMessage());
-
+    error_log($e->getMessage());
+    die('Koneksi database gagal.');
 }
-
-?>

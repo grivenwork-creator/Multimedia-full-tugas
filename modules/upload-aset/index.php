@@ -1,6 +1,6 @@
 
 <?php
-require_once 'koneksi.php';
+require_once __DIR__ . '/Koneksi.php';
 
 $pesan = '';
 $status = '';
